@@ -5,7 +5,7 @@
     var intlTelInputOptions = {};
 
     intlTelInputOptions.initialCountry = initialCountry;
-    intlTelInputOptions.utilsScript = "/App_Plugins/Our.Umbraco.Forms.IntlTelInput/js/utils.js";
+    intlTelInputOptions.loadUtils = () => import("/App_Plugins/Our.Umbraco.Forms.IntlTelInput/js/utils.js");
 
     if (enableIPBasedCountry) {
         intlTelInputOptions.geoIpLookup = function (success, failure) {
@@ -35,16 +35,41 @@
     var iti = intlTelInput(input,
         intlTelInputOptions);
 
-    var output = document.querySelector("#" + fieldId);
+    //have to store the iti instance now
+    input._itiInstance = iti;
+
+    var fullphone_output = document.querySelector("#fullphone_" + fieldId);
+    var country_output = document.querySelector("#country_" + fieldId);
+    var dialcode_output = document.querySelector("#dialcode" + fieldId);
 
     var handleChange = function () {
-        var number = (iti.isValidNumber()) ? iti.getNumber() : "";
-        var cc = iti.getSelectedCountryData().iso2;
-        input.setAttribute('data-intl-input-cc', cc);
-        output.value = number;
+        var number = iti.isValidNumber() ? iti.getNumber() : undefined;
+        var countryCode = iti.getSelectedCountryData()?.iso2 ?? undefined;
+        var dialCode = iti.getSelectedCountryData()?.dialCode ?? undefined;
+
+        if (fullphone_output && number) {
+            fullphone_output.value = number;
+        }
+
+        if (country_output && countryCode) {
+            country_output.value = countryCode;
+        }
+
+        if (dialcode_output && dialCode) {
+            dialcode_output.value = dialCode;
+        }
+
     };
 
     input.addEventListener('change', handleChange);
-    input.addEventListener('countrychange', handleChange);
+    input.addEventListener('countrychange', function () {
+        handleChange();
+        if (window.jQuery && jQuery.validator && jQuery.validator.unobtrusive) {
+            // jQuery Unobtrusive Validation path            
+            if (input.value.length > 0) {
+                $(input).valid();  // Run validation only on country change
+            }
+        }
+    });
     input.addEventListener('keyup', handleChange);
 }

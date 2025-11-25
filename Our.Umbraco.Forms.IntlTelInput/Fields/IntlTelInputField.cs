@@ -114,7 +114,7 @@ namespace Our.Umbraco.Forms.IntlTelInput.Fields
                     }
                 }
             }
-            return $"ourUmbracoFormsIntlTelInput('t{field.Id.ToString("N")}'," +
+            return $"ourUmbracoFormsIntlTelInput('{field.Id.ToString("N")}'," +
                    $"{ipBasedCountry.ToString().ToLower()}," +
                    $"'{initialCountry.ToUpper()}'," +
                    $"{autoPlaceholder.ToString().ToLower()}," +

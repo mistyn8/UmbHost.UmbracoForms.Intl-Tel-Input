@@ -1,12 +1,13 @@
-﻿jQuery.validator.addMethod("validatephonenumber",
-    function (value, element, params) {
-        if (value) {
-            var iti = window.intlTelInputUtils;
-            var cc = element.getAttribute('data-intl-input-cc');
-            var isValid = iti && cc ? iti.isValidNumber(value, cc) : false;
-            return isValid;
-        }
+﻿if (window.jQuery && jQuery.validator && jQuery.validator.unobtrusive) {
+    jQuery.validator.addMethod("validatephonenumber",
+        function (value, element, params) {
+            if (value) {
+                const iti = element._itiInstance
+                var isValid = iti ? iti.isValidNumber() : false;
+                return isValid;
+            }
 
-        return true;
-    });
-jQuery.validator.unobtrusive.adapters.addBool("validatephonenumber");
+            return true;
+        });
+    jQuery.validator.unobtrusive.adapters.addBool("validatephonenumber");
+}

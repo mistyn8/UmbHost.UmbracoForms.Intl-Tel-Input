@@ -1,4 +1,4 @@
-﻿.iti {
+﻿/*.iti {
     width: 100%
 }
 .iti__flag {
@@ -9,4 +9,15 @@
     .iti__flag {
         background-image: url("/App_Plugins/Our.Umbraco.Forms.IntlTelInput/Images/flags@2x.png");
     }
+}*/
+
+.iti {
+    width: 100%
+}
+
+.iti {
+    --iti-path-flags-1x: url('/App_Plugins/Our.Umbraco.Forms.IntlTelInput/Images/flags.webp');
+    --iti-path-flags-2x: url('/App_Plugins/Our.Umbraco.Forms.IntlTelInput/Images/flags@2x.webp');
+    --iti-path-globe-1x: url('/App_Plugins/Our.Umbraco.Forms.IntlTelInput/Images/globe.webp');
+    --iti-path-globe-2x: url('/App_Plugins/Our.Umbraco.Forms.IntlTelInput/Images/globe@2x.webp');
 }

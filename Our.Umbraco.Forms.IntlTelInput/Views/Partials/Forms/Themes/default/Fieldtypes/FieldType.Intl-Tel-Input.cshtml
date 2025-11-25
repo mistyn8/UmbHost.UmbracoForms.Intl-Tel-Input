@@ -1,4 +1,5 @@
-﻿@model Umbraco.Forms.Web.Models.FieldViewModel
+﻿@using Umbraco.Forms.Web
+@model Umbraco.Forms.Web.Models.FieldViewModel
 @{
     var invalidMessage = "Please enter a valid telephone number";
     if (Model.AdditionalSettings.ContainsKey("ValidationMessage"))
@@ -10,10 +11,14 @@
         }
     }
 
-    var fieldId = "phone_intl_t" + Guid.Parse(Model.Id).ToString("N");
+    var numericGuid = Guid.Parse(Model.Id).ToString("N");    
+    
 }
-<input autocomplete="off" type="tel" name="@Model.Name" id="@fieldId" class="input--grey input--squared" value="@Model.ValueAsHtmlString" maxlength="500" data-val="true" data-val-validatephonenumber="@invalidMessage"
+<input type="hidden" name="@Model.Id" id="fullphone_@(numericGuid)" />
+<input type="hidden" name="@Model.Id" id="country_@(numericGuid)" />
+<input type="hidden" name="@Model.Id" id="dialcode_@(numericGuid)" />
+<input autocomplete="off" type="tel" name="@Model.Name" id="phone_intl_@numericGuid" class="text @Html.GetFormFieldClass(Model.FieldTypeName)" value="@Model.ValueAsHtmlString" maxlength="500" data-val="true" data-val-validatephonenumber="@invalidMessage"
        @{if (string.IsNullOrEmpty(Model.PlaceholderText) == false) { <text> placeholder="@Model.PlaceholderText" </text> }}
-       @{if (Model.Mandatory) { <text> data-val-required="@Model.RequiredErrorMessage" </text> }}
-       @{if (Model.Validate) { <text> data-val-regex="@Model.InvalidErrorMessage" data-regex="@Html.Raw(Model.Regex)"</text>}}>
-<input type="hidden" name="phone_intl_@Model.Id" id="phone_intl_@Model.Id" />
+       @{if (Model.Mandatory) { <text> data-val-required="@Model.RequiredErrorMessage" aria-required="true" </text> }}
+       @{if (Model.Validate) { <text> data-val-regex="@Model.InvalidErrorMessage" data-regex="@Html.Raw(Model.Regex)"</text>}}
+        @{if (!string.IsNullOrEmpty(Model.ToolTip)) { <text> aria-describedby="@(Model.Id)_description" </text> } }/>
