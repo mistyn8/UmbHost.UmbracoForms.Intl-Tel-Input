@@ -25,7 +25,7 @@ You will need to add the following setting to your `appsettings.json`
 You must add the following if statement to the end of your Umbraco Forms theme `Render.cshtml` file:
 
 ```
-    @if (Model.CurrentPage.JavascriptCommands.Any())
+    @if (!Model.SubmitHandled && ( Model.CurrentPage?.JavascriptCommands?.Any() ?? false ))
     {
         <script>
             document.addEventListener("DOMContentLoaded", function() {
